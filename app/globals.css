@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0f; color: #f0f0f0; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+
+.hero-gradient {
+  background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(168,85,247,0.1) 0%, transparent 40%),
+              radial-gradient(ellipse at 20% 80%, rgba(234,179,8,0.08) 0%, transparent 40%);
+}
+
+.glass { background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.06); }
+.glass-hover:hover { background: rgba(255,255,255,0.06); border-color: rgba(59,130,246,0.3); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6, #a855f7, #eab308);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow { box-shadow: 0 0 60px rgba(59,130,246,0.15), 0 0 120px rgba(168,85,247,0.08); }
+
+.float { animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+
+.pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+@keyframes pulseGlow { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+.btn-glow {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white; padding: 16px 40px; border: none; border-radius: 12px;
+  font-weight: 600; font-size: 16px; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 30px rgba(59,130,246,0.4);
+}
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(59,130,246,0.6); }
+
+.card-3d {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px; padding: 32px; transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+  position: relative; overflow: hidden;
+}
+.card-3d::before {
+  content: ''; position: absolute; inset: 0; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(59,130,246,0.1), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.card-3d:hover { transform: translateY(-8px) rotateX(2deg); border-color: rgba(59,130,246,0.3); }
+.card-3d:hover::before { opacity: 1; }
